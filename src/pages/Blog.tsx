@@ -28,24 +28,26 @@ const Blog = () => {
           intro="I write about things I find interesting to understand them better."
         />
 
-        <div className="grid gap-4 max-w-3xl">
+        <div className="max-w-3xl">
           {loading ? (
             <p className="body-text">Loading posts...</p>
           ) : error ? (
             <p className="font-body text-base text-destructive">{error}</p>
           ) : posts.length > 0 ? (
-            posts.map((post) => (
-              <BlogCard
-                key={post._id}
-                slug={post.slug.current}
-                title={post.title}
-                excerpt={post.excerpt}
-                date={new Date(post.publishedAt).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                })}
-              />
-            ))
+            <div className="entry-list">
+              {posts.map((post) => (
+                <BlogCard
+                  key={post._id}
+                  slug={post.slug.current}
+                  title={post.title}
+                  excerpt={post.excerpt}
+                  date={new Date(post.publishedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                  })}
+                />
+              ))}
+            </div>
           ) : (
             <p className="body-text">No posts yet. Check back soon!</p>
           )}

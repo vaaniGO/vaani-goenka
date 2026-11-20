@@ -60,6 +60,7 @@ const ExternalIcon = () => (
 const Research = () => {
     const vscodeExtensionUrl = 'https://marketplace.visualstudio.com/items?itemName=VaaniGoenka.boop-for-cs-pedagogy';
     const boopURL = 'https://vaanigo.github.io/boop/';
+    const yrConcurAbstractUrl = 'https://drive.google.com/file/d/1-6AhfHuI7Im2scw0zvSh1vlQVmU075tn/view?usp=sharing';
 
     return (
         <PageLayout>
@@ -71,26 +72,29 @@ const Research = () => {
                     <section className="page-section">
                         <h2 className="section-title">Publications</h2>
 
-                        <div className="space-y-8">
+                        <div className="entry-list">
                             {publications.map((pub) => (
                                 <div key={pub.doi} className="entry">
+                                    {/* title on the left, authors on the right (stacked on small screens) */}
+                                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                                        <a
+                                            href={pub.doi}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="item-title hover:text-primary transition-colors"
+                                        >
+                                            {pub.title}
+                                        </a>
+                                        <p className="meta-text sm:text-right sm:shrink-0">
+                                            {pub.authors} ({pub.year})
+                                        </p>
+                                    </div>
+                                    <p className="font-body text-xs text-muted-foreground leading-snug mt-1">{pub.venue}</p>
                                     <a
                                         href={pub.doi}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="item-title hover:text-primary transition-colors"
-                                    >
-                                        {pub.title}
-                                    </a>
-                                    <p className="meta-text mt-1">
-                                        {pub.authors} ({pub.year})
-                                    </p>
-                                    <p className="meta-text mt-1">{pub.venue}</p>
-                                    <a
-                                        href={pub.doi}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="link inline-flex items-center gap-1 mt-2 font-body text-sm"
+                                        className="link inline-flex items-center gap-1 mt-1 font-body text-sm"
                                     >
                                         <ExternalIcon />
                                         {pub.doi.replace('https://doi.org/', 'doi: ')}
@@ -104,7 +108,7 @@ const Research = () => {
                     <section className="page-section">
                         <h2 className="section-title">Research Areas</h2>
 
-                        <div className="space-y-8">
+                        <div className="entry-list">
                             <div className="entry">
                                 <h3 className="item-title">
                                     Reactive Synthesis for Probabilistic Systems
@@ -115,6 +119,17 @@ const Research = () => {
                                 <p className="body-text mt-3">
                                     Mean-payoff objectives on Markov decision processes measure the long-run average reward along a run. I worked on sure–almost-sure mean-payoff: finding a strategy that keeps the mean-payoff above one threshold on every run while reaching a higher threshold with probability&nbsp;1.
                                     We will be presenting our work at the YR-CONCUR 2026 Workshop.
+                                </p>
+                                <p className="mt-3">
+                                    <a
+                                        href={yrConcurAbstractUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-display text-base font-bold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary hover:text-primary/80 transition-colors inline-flex items-center gap-1.5"
+                                    >
+                                        Read our YR-CONCUR 2026 abstract
+                                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    </a>
                                 </p>
                             </div>
 
@@ -158,7 +173,7 @@ const Research = () => {
                             Slides, notes and projects I have prepared independently.
                         </p>
 
-                        <div className="space-y-4">
+                        <div className="entry-list entry-list-compact">
                             {otherMaterial.map((item) => (
                                 <div key={item.url} className="entry">
                                     <a

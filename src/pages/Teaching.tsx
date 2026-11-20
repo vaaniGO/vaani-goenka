@@ -95,44 +95,52 @@ const Teaching = () => {
                     intro="I have been a Teaching Assistant in the following courses:"
                 />
 
-                <div className="max-w-3xl">
+                {/* One row per term: the term on the left, its courses on the right.
+                    On small screens the term sits above its courses. */}
+                <div className="max-w-3xl space-y-8">
                     {terms.map((term) => (
-                        <section key={term.term} className="page-section">
-                            <h2 className="section-title">
-                                {term.term}
+                        <section
+                            key={term.term}
+                            className="grid gap-x-8 gap-y-2 sm:grid-cols-[10rem_1fr]"
+                        >
+                            <div>
+                                <h2 className="font-display text-lg font-bold text-foreground leading-snug">
+                                    {term.term}
+                                </h2>
                                 {term.program && (
-                                    <>
-                                        {' · '}
+                                    <p className="meta-text">
                                         <ExternalLink href={term.program.url}>{term.program.label}</ExternalLink>
-                                    </>
+                                    </p>
                                 )}
-                            </h2>
+                            </div>
 
-                            <div className="space-y-8">
+                            <ul className="space-y-3">
                                 {term.courses.map((course) => (
-                                    <div key={course.title} className="entry">
-                                        <h3 className="item-title">{course.title}</h3>
-                                        <p className="meta-text mt-1">
-                                            Taught by{' '}
-                                            {course.instructorUrl ? (
-                                                <ExternalLink href={course.instructorUrl}>{course.instructor}</ExternalLink>
-                                            ) : (
-                                                course.instructor
-                                            )}
+                                    <li key={course.title}>
+                                        <p className="font-body text-base text-foreground leading-snug">
+                                            {course.title}
+                                            <span className="meta-text">
+                                                {' · '}
+                                                {course.instructorUrl ? (
+                                                    <ExternalLink href={course.instructorUrl}>{course.instructor}</ExternalLink>
+                                                ) : (
+                                                    course.instructor
+                                                )}
+                                            </span>
                                         </p>
                                         {course.links && (
-                                            <p className="meta-text mt-2">
+                                            <p className="meta-text">
                                                 {course.links.map((l, i) => (
                                                     <span key={l.url}>
-                                                        {i > 0 && ' | '}
+                                                        {i > 0 && ' · '}
                                                         <ExternalLink href={l.url}>{l.label}</ExternalLink>
                                                     </span>
                                                 ))}
                                             </p>
                                         )}
-                                    </div>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </section>
                     ))}
                 </div>

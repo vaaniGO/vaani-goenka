@@ -22,23 +22,13 @@ const Index = () => {
             <p className="meta-text">vaani.goenka_ug2024 @ ashoka.edu.in</p>
           </div>
 
-          {/* Right Column - About Me, resume, Interests */}
+          {/* Right Column - intro, Interests, resume */}
           <div className="md:w-3/5">
             <section className="page-section">
-              <h2 className="section-title">About Me</h2>
               <p className="body-text">
                 I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship.
                 I am currently working in String Transducers. Previously, I have worked in Program Correctness and Reactive Synthesis.
               </p>
-
-              <a
-                href={`${import.meta.env.BASE_URL}resume.pdf`}
-                download="Vaani-Goenka-Resume.pdf"
-                className="btn-outline mt-6"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download resume
-              </a>
             </section>
 
             <section id="interests" className="page-section">
@@ -49,6 +39,15 @@ const Index = () => {
                 ))}
               </div>
             </section>
+
+            <a
+              href={`${import.meta.env.BASE_URL}resume.pdf`}
+              download="Vaani-Goenka-Resume.pdf"
+              className="btn-outline mt-10"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download resume
+            </a>
           </div>
         </div>
       </Section>

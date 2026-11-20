@@ -181,9 +181,23 @@
     @apply text-primary underline-offset-2 hover:underline hover:text-primary/80 transition-colors;
   }
 
-  /* a list entry with the accent rule on its left */
+  /* a list of entries separated by whitespace only.
+     Used for publications, research areas, courses, blog posts, etc. */
   .entry {
-    @apply border-l-2 border-primary pl-6;
+    @apply block py-5;
+  }
+
+  .entry-list > .entry:first-child {
+    @apply pt-0;
+  }
+
+  .entry-list > .entry:last-child {
+    @apply pb-0;
+  }
+
+  /* tighter rows for lists of single-line entries (e.g. Other Material) */
+  .entry-list-compact > .entry {
+    @apply py-2;
   }
 
   /* gap between sections on a page */
