@@ -1,91 +1,58 @@
-import { useState, useEffect } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import PageLayout from '@/components/PageLayout';
 import Section from '@/components/Section';
 import InterestTag from '@/components/InterestTag';
-import CardSlider from '@/components/CardSlider';
-import BlogCard from '@/components/BlogCard';
 import { interests } from '@/data/interests';
-import { Github, Linkedin, Code2 } from 'lucide-react';
-import { recentProjects, previousProjects, developmentProjects } from '@/data/projects';
-import { getAllPosts, type BlogPost } from '@/client/queries';
+import { Download } from 'lucide-react';
 
 const Index = () => {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
-
-  useEffect(() => {
-    getAllPosts()
-      .then(setBlogPosts)
-      .catch((err) => console.error('Error fetching posts:', err));
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-
+    <PageLayout>
       {/* Hero Section with Interests */}
-      <section className="py-16 md:py-20">
-        <div className="container max-w-5xl mx-auto pl-12 pr-6">
-          <div className="flex flex-col md:flex-row gap-12 md:gap-16">
-            {/* Left Column - Hero */}
-            <div className="md:w-2/5 flex flex-col pl-6 md:pl-12">
-              <img
-                src={`${import.meta.env.BASE_URL}profile.png`}
-                alt="Vaani Goenka"
-                className="w-48 h-58 md:w-56 md:h-66 object-cover mb-6"
-              />
+      <Section>
+        <div className="flex flex-col md:flex-row gap-12 md:gap-16">
+          {/* Left Column - Photo, name, email (centred in the column) */}
+          <div className="md:w-2/5 flex flex-col items-center text-center">
+            <img
+              src={`${import.meta.env.BASE_URL}profile.png`}
+              alt="Vaani Goenka"
+              className="w-48 md:w-56 h-auto object-cover mb-6"
+            />
 
-              <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3 leading-tight">
-                Vaani Goenka
-              </h1>
-              <h6 className='font-light'>vaani.goenka_ug2024  @ ashoka.edu.in</h6>
-            </div>
+            <h1 className="page-title mb-2">Vaani Goenka</h1>
+            <p className="meta-text">vaani.goenka_ug2024 @ ashoka.edu.in</p>
+          </div>
 
-            {/* Right Column - About Me & Interests */}
-            <div className="md:w-3/5">
-              <div className="mb-8">
-                <h2 className="font-display text-2xl font-semibold text-foreground mb-4">
-                  About Me
-                </h2>
-                <p className="font-body text-base text-muted-foreground leading-relaxed">
-                  I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship.
-                  I am currently working in String Transducers. Previously, I have worked in Program Correctness and Reactive Synthesis.
-                </p>
+          {/* Right Column - About Me, resume, Interests */}
+          <div className="md:w-3/5">
+            <section className="page-section">
+              <h2 className="section-title">About Me</h2>
+              <p className="body-text">
+                I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship.
+                I am currently working in String Transducers. Previously, I have worked in Program Correctness and Reactive Synthesis.
+              </p>
+
+              <a
+                href={`${import.meta.env.BASE_URL}resume.pdf`}
+                download="Vaani-Goenka-Resume.pdf"
+                className="btn-outline mt-6"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download resume
+              </a>
+            </section>
+
+            <section id="interests" className="page-section">
+              <h2 className="section-title">Interests</h2>
+              <div className="flex flex-wrap gap-3">
+                {interests.map((interest) => (
+                  <InterestTag key={interest.title} title={interest.title} content={interest.content} />
+                ))}
               </div>
-
-              <div id="interests">
-                <h2 className="font-display text-2xl font-semibold text-foreground mb-6">
-                  Interests
-                </h2>
-                <div className="flex flex-wrap gap-3">
-                  {interests.map((interest, index) => (
-                    <div
-                      key={interest.title}
-                      className="animate-fade-in"
-                      style={{ animationDelay: `${index * 100}ms` }}
-                    >
-                      <InterestTag title={interest.title} content={interest.content} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </section>
           </div>
         </div>
-      </section >
-
-      {/* Projects Section */}
-      {/* < div id="projects" >
-        <Section>
-          <CardSlider title="I am currently working on" projects={recentProjects} />
-        </Section>
-      </div > */}
-      <div className='mb-40 mt-10'>
-
-      </div>
-
-      <Footer />
-    </div >
+      </Section>
+    </PageLayout>
   );
 };
 

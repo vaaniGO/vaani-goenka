@@ -17,18 +17,17 @@ const BlogCard = ({ slug, title, excerpt, date }: BlogCardProps) => {
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h4 className="font-display text-lg font-semibold text-foreground 
-                         transition-colors duration-300 group-hover:text-primary">
+          <h4 className="item-title transition-colors duration-300 group-hover:text-primary">
             {title}
           </h4>
           {excerpt && (
-            <p className="mt-2 font-body text-sm text-muted-foreground line-clamp-2">
+            <p className="mt-2 meta-text line-clamp-2">
               {excerpt}
             </p>
           )}
         </div>
         {date && (
-          <span className="font-body text-xs text-muted-foreground whitespace-nowrap">
+          <span className="meta-text whitespace-nowrap">
             {date}
           </span>
         )}

@@ -1,7 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import PageLayout from '@/components/PageLayout';
 import Section from '@/components/Section';
 import { getPostBySlug, type BlogPost as BlogPostType } from '@/client/queries';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
@@ -28,7 +27,7 @@ const BlogToggle = ({ title, children }: BlogToggleProps) => {
           className={`h-5 w-5 mt-0.5 flex-shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''
             }`}
         />
-        <span className="font-medium">{title}</span>
+        <span className="font-bold">{title}</span>
       </button>
 
       {isOpen && (
@@ -184,13 +183,13 @@ const BlogPost = () => {
             }
           } else if (contentLine.startsWith('### ')) {
             toggleContent.push(
-              <h3 key={i} className="font-display text-lg font-semibold text-foreground mt-4 mb-2">
+              <h3 key={i} className="font-display text-lg font-bold text-foreground mt-4 mb-2">
                 {processInlineMath(contentLine.slice(4))}
               </h3>
             );
           } else if (contentLine.startsWith('## ')) {
             toggleContent.push(
-              <h2 key={i} className="font-display text-xl font-semibold text-foreground mt-4 mb-2">
+              <h2 key={i} className="font-display text-xl font-bold text-foreground mt-4 mb-2">
                 {processInlineMath(contentLine.slice(3))}
               </h2>
             );
@@ -255,19 +254,19 @@ const BlogPost = () => {
       // Headings
       else if (line.startsWith('# ')) {
         elements.push(
-          <h1 key={i} className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+          <h1 key={i} className="page-title mb-6">
             {processInlineMath(line.slice(2))}
           </h1>
         );
       } else if (line.startsWith('## ')) {
         elements.push(
-          <h2 key={i} className="font-display text-2xl font-semibold text-foreground mt-8 mb-4">
+          <h2 key={i} className="section-title mt-8 mb-4">
             {processInlineMath(line.slice(3))}
           </h2>
         );
       } else if (line.startsWith('### ')) {
         elements.push(
-          <h3 key={i} className="font-display text-xl font-semibold text-foreground mt-6 mb-3">
+          <h3 key={i} className="item-title text-xl mt-6 mb-3">
             {processInlineMath(line.slice(4))}
           </h3>
         );
@@ -321,27 +320,23 @@ const BlogPost = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <Header />
-
-      <main className="flex-1">
+    <PageLayout>
         <Section>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground 
-                       hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-2 meta-text hover:text-primary transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to blog
           </Link>
 
           {/* Post Title */}
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <h1 className="page-title mb-4">
             {post.title}
           </h1>
 
           {post.publishedAt && (
-            <p className="font-body text-sm text-muted-foreground mb-8">
+            <p className="meta-text mb-12">
               {new Date(post.publishedAt).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'long',
@@ -354,10 +349,7 @@ const BlogPost = () => {
             {renderContent(post.body)}
           </article>
         </Section>
-      </main>
-
-      <Footer />
-    </div>
+    </PageLayout>
   );
 };
 

@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Inter', 'system-ui', 'serif'],
-        body: ['Source Sans 3', 'system-ui', 'sans-serif'],
+        serif: ['STIX Two Math', 'STIX Two Text', 'Georgia', 'serif'],
+        sans: ['STIX Two Math', 'STIX Two Text', 'Georgia', 'serif'],
+        display: ['STIX Two Text', 'STIX Two Math', 'Georgia', 'serif'],
+        body: ['STIX Two Math', 'STIX Two Text', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

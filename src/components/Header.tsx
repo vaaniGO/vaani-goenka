@@ -1,76 +1,57 @@
 import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 
+const navLinkClass =
+  'font-body text-sm text-muted-foreground hover:text-foreground transition-colors';
+
+const internalLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/research', label: 'Research' },
+  { to: '/teaching', label: 'Teaching' },
+  { to: '/blog', label: 'Blog' },
+];
+
+const externalLinks = [
+  { href: 'https://github.com/vaanigo', label: 'GitHub' },
+  { href: 'https://substack.com/@vaanigo2006', label: 'Substack' },
+];
+
 const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="container max-w-5xl mx-auto px-6 h-16 flex items-center justify-between bg-background backdrop-blur-md">
-        <a
-          href="/vaani-goenka/"
-          className="font-display text-xl font-semibold text-foreground hover:text-primary transition-colors"
+      <div className="page-container h-16 flex items-center justify-between bg-background backdrop-blur-md">
+        <Link
+          to="/"
+          className="font-display text-xl font-bold text-foreground hover:text-primary transition-colors"
         >
           Vaani Goenka
-        </a>
+        </Link>
 
         <nav className="flex items-center gap-6">
-          <Link
-            to="/"
-          >
-            <span className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Home
-            </span>
-          </Link>
-          <Link
-            to="/projects"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Projects
-          </Link>
-          <Link
-            to="/research"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Research
-          </Link>
-          <Link
-            to="/resume"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Resume
-          </Link>
-          <Link
-            to="/teaching"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Teaching
-          </Link>
-          <Link
-            to="/blog"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Blog
-          </Link>
+          {internalLinks.map((link) => (
+            <Link key={link.to} to={link.to} className={navLinkClass}>
+              {link.label}
+            </Link>
+          ))}
 
-          <a
-            href="https://github.com/vaanigo"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">
-            GitHub
-          </a>
-
-          <a
-            href="https://substack.com/@vaanigo2006"
-            className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors">
-            Substack
-          </a>
-
-
+          {externalLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={navLinkClass}
+            >
+              {link.label}
+            </a>
+          ))}
 
           <div className="ml-2 pl-2 border-l border-border/50">
             <ThemeToggle />
           </div>
-        </nav >
-      </div >
-    </header >
+        </nav>
+      </div>
+    </header>
   );
 };
 

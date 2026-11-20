@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=STIX+Two+Math&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -66,8 +66,11 @@
     --shadow-card: 0 8px 32px -8px hsl(236 36% 36% / 0.15);
     --shadow-glow: 0 0 40px hsl(201 33% 54% / 0.25);
 
-    --font-display: 'Inter', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    /* Body text is set in STIX Two Math itself. It only ships a regular
+       weight, so bold headings use STIX Two Text, the same typeface
+       with real bold/italic cuts, instead of a browser-faked bold. */
+    --font-display: 'STIX Two Text', 'STIX Two Math', Georgia, serif;
+    --font-body: 'STIX Two Math', 'STIX Two Text', Georgia, serif;
   }
 
   .dark {
@@ -136,7 +139,64 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    @apply font-semibold tracking-tight;
+    @apply font-bold;
+  }
+}
+
+/* Shared typography + spacing scale. Use these instead of one-off sizes. */
+@layer components {
+  /* content column used by header, page sections and footer:
+     same width everywhere, with generous side margins in the panel */
+  .page-container {
+    @apply container max-w-5xl mx-auto px-6 md:px-12 lg:px-16;
+  }
+
+  /* h1 at the top of each page */
+  .page-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-foreground leading-tight;
+  }
+
+  /* h2 heading a section within a page */
+  .section-title {
+    @apply font-display text-2xl font-bold text-foreground mb-6;
+  }
+
+  /* title of a single entry (a paper, a course, a talk) */
+  .item-title {
+    @apply font-display text-lg font-bold text-foreground leading-snug;
+  }
+
+  /* paragraphs */
+  .body-text {
+    @apply font-body text-base text-muted-foreground leading-relaxed;
+  }
+
+  /* secondary info: authors, venues, advisors, dates */
+  .meta-text {
+    @apply font-body text-sm text-muted-foreground leading-relaxed;
+  }
+
+  /* inline text links */
+  .link {
+    @apply text-primary underline-offset-2 hover:underline hover:text-primary/80 transition-colors;
+  }
+
+  /* a list entry with the accent rule on its left */
+  .entry {
+    @apply border-l-2 border-primary pl-6;
+  }
+
+  /* gap between sections on a page */
+  .page-section + .page-section {
+    @apply mt-16;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-primary-foreground font-body text-sm shadow-sm hover:bg-primary/90 transition-colors;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-primary text-primary font-body text-sm hover:bg-primary/10 transition-colors;
   }
 }
 
