@@ -3,20 +3,42 @@ import PageHeader from '@/components/PageHeader';
 import Section from '@/components/Section';
 import { ArrowUpRight } from 'lucide-react';
 
-const publications = [
+type PaperEntry = {
+    title: string;
+    authors: string;
+    venue?: string;
+    year: string;
+    url: string;
+    linkLabel: string;
+};
+
+const publications: PaperEntry[] = [
     {
         title: 'BOOP: Write Right Code',
         authors: 'Goenka, V., Thakkar, A.',
         venue: 'In: Prasad, P., Raman, A., Shah, B. (eds) Computing Education Research. COMPUTE 2025. Communications in Computer and Information Science, vol 2739. Springer, Cham.',
         year: '2026',
-        doi: 'https://doi.org/10.1007/978-3-032-14583-3_7',
+        url: 'https://doi.org/10.1007/978-3-032-14583-3_7',
+        linkLabel: 'doi: 10.1007/978-3-032-14583-3_7',
     },
     {
         title: 'A Correctness-First Introduction to Computer Science',
         authors: 'Vaani Goenka and Aalok Thakkar',
         venue: 'In Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 1 (ITiCSE 2026). Association for Computing Machinery, New York, NY, USA, 345–351.',
         year: '2026',
-        doi: 'https://doi.org/10.1145/3803400.3809367',
+        url: 'https://doi.org/10.1145/3803400.3809367',
+        linkLabel: 'doi: 10.1145/3803400.3809367',
+    },
+];
+
+const preprints: PaperEntry[] = [
+    {
+        title: 'Subexponential-Time Provers for Sparse #SAT',
+        authors: 'Vaani Goenka and Mahabir Prasad Jhanwar',
+        venue: 'arXiv preprint · Cryptography and Security (cs.CR)',
+        year: '2026',
+        url: 'https://arxiv.org/abs/2611.41330',
+        linkLabel: 'arXiv: 2611.41330',
     },
 ];
 
@@ -57,6 +79,38 @@ const ExternalIcon = () => (
     </svg>
 );
 
+/** Renders a single publication or preprint entry with title, authors, optional venue, and external link. */
+const PaperItem = ({ paper }: { paper: PaperEntry }) => (
+    <div className="entry">
+        {/* title on the left, authors on the right (stacked on small screens) */}
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <a
+                href={paper.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="item-title hover:text-primary transition-colors"
+            >
+                {paper.title}
+            </a>
+            <p className="meta-text sm:text-right sm:shrink-0">
+                {paper.authors} ({paper.year})
+            </p>
+        </div>
+        {paper.venue && (
+            <p className="font-body text-xs text-muted-foreground leading-snug mt-1">{paper.venue}</p>
+        )}
+        <a
+            href={paper.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link inline-flex items-center gap-1 mt-1 font-body text-sm"
+        >
+            <ExternalIcon />
+            {paper.linkLabel}
+        </a>
+    </div>
+);
+
 const Research = () => {
     const vscodeExtensionUrl = 'https://marketplace.visualstudio.com/items?itemName=VaaniGoenka.boop-for-cs-pedagogy';
     const boopURL = 'https://vaanigo.github.io/boop/';
@@ -74,32 +128,18 @@ const Research = () => {
 
                         <div className="entry-list">
                             {publications.map((pub) => (
-                                <div key={pub.doi} className="entry">
-                                    {/* title on the left, authors on the right (stacked on small screens) */}
-                                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                                        <a
-                                            href={pub.doi}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="item-title hover:text-primary transition-colors"
-                                        >
-                                            {pub.title}
-                                        </a>
-                                        <p className="meta-text sm:text-right sm:shrink-0">
-                                            {pub.authors} ({pub.year})
-                                        </p>
-                                    </div>
-                                    <p className="font-body text-xs text-muted-foreground leading-snug mt-1">{pub.venue}</p>
-                                    <a
-                                        href={pub.doi}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="link inline-flex items-center gap-1 mt-1 font-body text-sm"
-                                    >
-                                        <ExternalIcon />
-                                        {pub.doi.replace('https://doi.org/', 'doi: ')}
-                                    </a>
-                                </div>
+                                <PaperItem key={pub.url} paper={pub} />
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* ── Pre-prints ──────────────────────────────────── */}
+                    <section className="page-section">
+                        <h2 className="section-title">Pre-prints</h2>
+
+                        <div className="entry-list">
+                            {preprints.map((preprint) => (
+                                <PaperItem key={preprint.url} paper={preprint} />
                             ))}
                         </div>
                     </section>

@@ -27,7 +27,7 @@ const Index = () => {
             <section className="page-section">
               <p className="body-text">
                 I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship.
-                I am currently working in String Transducers. Previously, I have worked in Program Correctness and Reactive Synthesis.
+                I am currently working in Descriptive Complexity, and Interactive Proofs. Previously, I have worked in Program Correctness and Reactive Synthesis.
               </p>
             </section>
 
