@@ -31,6 +31,8 @@ const publications: PaperEntry[] = [
     },
 ];
 
+const yrConcurAbstractUrl = 'https://drive.google.com/file/d/1-6AhfHuI7Im2scw0zvSh1vlQVmU075tn/view?usp=sharing';
+
 const preprints: PaperEntry[] = [
     {
         title: 'Subexponential-Time Provers for Sparse #SAT',
@@ -39,6 +41,17 @@ const preprints: PaperEntry[] = [
         year: '2026',
         url: 'https://arxiv.org/abs/2611.41330',
         linkLabel: 'arXiv: 2611.41330',
+    },
+];
+
+const workshopPapers: PaperEntry[] = [
+    {
+        title: 'Sure-almost-sure and Sure-limit-sure Mean Payoff in Markov Decision Processes',
+        authors: 'Raphaël Berthon, Pranshu Gaba, Vaani Goenka, Shibashis Guha, and Chandralekha P.',
+        venue: '12th Young Researchers Workshop on Concurrency Theory (YR-CONCUR 2026), CONFEST 2026, University of Liverpool, UK.',
+        year: '2026',
+        url: yrConcurAbstractUrl,
+        linkLabel: 'PDF',
     },
 ];
 
@@ -92,7 +105,7 @@ const PaperItem = ({ paper }: { paper: PaperEntry }) => (
             >
                 {paper.title}
             </a>
-            <p className="meta-text sm:text-right sm:shrink-0">
+            <p className="meta-text sm:text-right sm:shrink-0 sm:max-w-[45%]">
                 {paper.authors} ({paper.year})
             </p>
         </div>
@@ -111,11 +124,22 @@ const PaperItem = ({ paper }: { paper: PaperEntry }) => (
     </div>
 );
 
-const Research = () => {
-    const vscodeExtensionUrl = 'https://marketplace.visualstudio.com/items?itemName=VaaniGoenka.boop-for-cs-pedagogy';
-    const boopURL = 'https://vaanigo.github.io/boop/';
-    const yrConcurAbstractUrl = 'https://drive.google.com/file/d/1-6AhfHuI7Im2scw0zvSh1vlQVmU075tn/view?usp=sharing';
+/** Renders a paper category section with a clean underlined heading. */
+const PaperSection = ({ title, papers }: { title: string; papers: PaperEntry[] }) => (
+    <section className="page-section">
+        <h2 className="section-title border-b border-border pb-2">
+            {title}
+        </h2>
 
+        <div className="entry-list">
+            {papers.map((paper) => (
+                <PaperItem key={paper.url} paper={paper} />
+            ))}
+        </div>
+    </section>
+);
+
+const Research = () => {
     return (
         <PageLayout>
             <Section>
@@ -123,88 +147,13 @@ const Research = () => {
 
                 <div className="max-w-3xl">
                     {/* ── Publications ────────────────────────────────── */}
-                    <section className="page-section">
-                        <h2 className="section-title">Publications</h2>
-
-                        <div className="entry-list">
-                            {publications.map((pub) => (
-                                <PaperItem key={pub.url} paper={pub} />
-                            ))}
-                        </div>
-                    </section>
+                    <PaperSection title="Publications" papers={publications} />
 
                     {/* ── Pre-prints ──────────────────────────────────── */}
-                    <section className="page-section">
-                        <h2 className="section-title">Pre-prints</h2>
+                    <PaperSection title="Pre-prints" papers={preprints} />
 
-                        <div className="entry-list">
-                            {preprints.map((preprint) => (
-                                <PaperItem key={preprint.url} paper={preprint} />
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* ── Research Areas ──────────────────────────────── */}
-                    <section className="page-section">
-                        <h2 className="section-title">Research Areas</h2>
-
-                        <div className="entry-list">
-                            <div className="entry">
-                                <h3 className="item-title">
-                                    Reactive Synthesis for Probabilistic Systems
-                                </h3>
-                                <p className="meta-text mt-1">
-                                    Prof. Shibashis Guha · Tata Institute of Fundamental Research
-                                </p>
-                                <p className="body-text mt-3">
-                                    Mean-payoff objectives on Markov decision processes measure the long-run average reward along a run. I worked on sure–almost-sure mean-payoff: finding a strategy that keeps the mean-payoff above one threshold on every run while reaching a higher threshold with probability&nbsp;1.
-                                    We will be presenting our work at the YR-CONCUR 2026 Workshop.
-                                </p>
-                                <p className="mt-3">
-                                    <a
-                                        href={yrConcurAbstractUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="font-display text-base font-bold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary hover:text-primary/80 transition-colors inline-flex items-center gap-1.5"
-                                    >
-                                        Read our YR-CONCUR 2026 abstract
-                                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                    </a>
-                                </p>
-                            </div>
-
-                            <div className="entry">
-                                <h3 className="item-title">Program Correctness</h3>
-                                <p className="meta-text mt-1">
-                                    Prof. Aalok Thakkar · Ashoka University
-                                </p>
-                                <p className="body-text mt-3">
-                                    My research aims to reassert a correctness-first practice of computer science in pedagogical context. We introduce BOOP, a tool to systematically derive a correct implementation from mathematical reasoning given a problem statement.
-                                </p>
-                                <p className="body-text mt-3">
-                                    Recently, I was awarded the <span className="font-bold text-foreground">Ashoka Women in STEM Grant</span> (given to 5 undergraduate female researchers at Ashoka) for this work.
-                                </p>
-                                <div className="flex flex-wrap gap-3 mt-4">
-                                    <a
-                                        href={vscodeExtensionUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn-primary"
-                                    >
-                                        VS Code Extension
-                                    </a>
-                                    <a
-                                        href={boopURL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn-outline"
-                                    >
-                                        Walkthrough
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                    {/* ── Workshop Papers ─────────────────────────────── */}
+                    <PaperSection title="Workshop Papers" papers={workshopPapers} />
 
                     {/* ── Other Material ──────────────────────────────── */}
                     <section className="page-section">
