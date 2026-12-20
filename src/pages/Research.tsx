@@ -14,20 +14,20 @@ type PaperEntry = {
 
 const publications: PaperEntry[] = [
     {
-        title: 'BOOP: Write Right Code',
-        authors: 'Goenka, V., Thakkar, A.',
-        venue: 'In: Prasad, P., Raman, A., Shah, B. (eds) Computing Education Research. COMPUTE 2025. Communications in Computer and Information Science, vol 2739. Springer, Cham.',
-        year: '2026',
-        url: 'https://doi.org/10.1007/978-3-032-14583-3_7',
-        linkLabel: 'doi: 10.1007/978-3-032-14583-3_7',
-    },
-    {
         title: 'A Correctness-First Introduction to Computer Science',
         authors: 'Vaani Goenka and Aalok Thakkar',
         venue: 'In Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 1 (ITiCSE 2026). Association for Computing Machinery, New York, NY, USA, 345–351.',
         year: '2026',
         url: 'https://doi.org/10.1145/3803400.3809367',
         linkLabel: 'doi: 10.1145/3803400.3809367',
+    },
+    {
+        title: 'BOOP: Write Right Code',
+        authors: 'Goenka, V., Thakkar, A.',
+        venue: 'In: Prasad, P., Raman, A., Shah, B. (eds) Computing Education Research. COMPUTE 2025. Communications in Computer and Information Science, vol 2739. Springer, Cham.',
+        year: '2026',
+        url: 'https://doi.org/10.1007/978-3-032-14583-3_7',
+        linkLabel: 'doi: 10.1007/978-3-032-14583-3_7',
     },
 ];
 
@@ -124,12 +124,27 @@ const PaperItem = ({ paper }: { paper: PaperEntry }) => (
     </div>
 );
 
-/** Renders a paper category section with a clean underlined heading. */
-const PaperSection = ({ title, papers }: { title: string; papers: PaperEntry[] }) => (
+/** Renders a paper category section with a clean underlined heading and optional news note. */
+const PaperSection = ({
+    title,
+    papers,
+    news,
+}: {
+    title: string;
+    papers: PaperEntry[];
+    news?: string;
+}) => (
     <section className="page-section">
         <h2 className="section-title border-b border-border pb-2">
             {title}
         </h2>
+
+        {news && (
+            <div className="mt-10 mb-10 border-l-2 border-primary pl-3.5 py-0.5">
+                <p className="font-display text-sm font-bold text-foreground">News</p>
+                <p className="meta-text mt-0.5">{news}</p>
+            </div>
+        )}
 
         <div className="entry-list">
             {papers.map((paper) => (
@@ -147,7 +162,11 @@ const Research = () => {
 
                 <div className="max-w-3xl">
                     {/* ── Publications ────────────────────────────────── */}
-                    <PaperSection title="Publications" papers={publications} />
+                    <PaperSection
+                        title="Publications"
+                        news="Our paper 'PEARL: Verified Repair-Based Feedback for Introductory C Programming' has been accepted to ICSE SEET 2027!"
+                        papers={publications}
+                    />
 
                     {/* ── Pre-prints ──────────────────────────────────── */}
                     <PaperSection title="Pre-prints" papers={preprints} />
@@ -159,7 +178,7 @@ const Research = () => {
                     <section className="page-section">
                         <h2 className="section-title">Other Material</h2>
                         <p className="body-text mb-6">
-                            Slides, notes and projects I have prepared independently.
+                            Slides, notes and projects I have prepared.
                         </p>
 
                         <div className="entry-list entry-list-compact">
