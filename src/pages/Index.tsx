@@ -13,7 +13,7 @@ const Index = () => {
           {/* Left Column - Photo, name, email (centred in the column) */}
           <div className="md:w-2/5 flex flex-col items-center text-center">
             <img
-              src={`${import.meta.env.BASE_URL}profile.png`}
+              src={`${import.meta.env.BASE_URL}vaani.jpg`}
               alt="Vaani Goenka"
               className="w-48 md:w-56 h-auto object-cover mb-6"
             />
@@ -25,9 +25,12 @@ const Index = () => {
           {/* Right Column - intro, Interests, resume */}
           <div className="md:w-3/5">
             <section className="page-section">
+              <p className="font-display text-base font-semibold text-foreground leading-relaxed mb-4">
+                I will be at Chennai Mathematical Institute for the Spring 2027 semester (Jan-April)!
+              </p>
               <p className="body-text">
-                I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship.
-                I am currently working in Descriptive Complexity, and Interactive Proofs. Previously, I have worked in Program Correctness and Reactive Synthesis.
+                I am a third year student at Ashoka University studying Computer Science and Mathematics with a full scholarship. I enjoy a number of topics in Theoretical CS.
+                I am currently working on topics in Logic, Complexity, and in Reactive Synthesis. Previously, I worked in Program Correctness.
               </p>
             </section>
 
